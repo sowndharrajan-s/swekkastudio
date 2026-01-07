@@ -1,0 +1,213 @@
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Background Handling */
+.hero__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.hero__background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Layer 1: The Image */
+    background-image: url('../assets/hero_bg_clean_luxury.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Darken and tint the image to sit behind text */
+    filter: brightness(0.6) contrast(1.2);
+}
+
+.hero__background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Layer 2: The Premium Gradient Overlay */
+    background: radial-gradient(circle at center, rgba(166, 85, 248, 0.15) 0%, rgba(10, 10, 10, 0.8) 70%, rgba(5, 5, 5, 1) 100%);
+    mix-blend-mode: multiply;
+}
+
+/* Add a third layer for "Light particles or abstract wave effects" hint */
+.hero__overlay-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 50% 50%, rgba(166, 85, 248, 0.08), transparent 60%);
+    animation: rotateGlow 20s linear infinite;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 1200px;
+    padding: 0 var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Logo Styling */
+.hero__logo-img {
+    width: 140px;
+    height: auto;
+    margin-bottom: var(--spacing-md);
+    border-radius: 50%;
+    /* Circular as requested implicitly by design style */
+    box-shadow: 0 0 30px rgba(166, 85, 248, 0.3);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Brand Name Text */
+.hero__brand-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    opacity: 0.8;
+}
+
+/* Headline */
+.hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 8vw, 6rem);
+    /* Responsive typography */
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    margin-bottom: var(--spacing-md);
+    color: #fff;
+    /* Text Glow */
+    text-shadow: 0 0 40px rgba(166, 85, 248, 0.4);
+    background: linear-gradient(to right, #fff, #e0e0e0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero__subtitle {
+    font-family: var(--font-main);
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    max-width: 600px;
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+/* Buttons */
+.hero__cta-group {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Primary Glowing Button */
+.btn-primary {
+    background: var(--brand-purple);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(166, 85, 248, 0.5);
+    border: 1px solid transparent;
+}
+
+.btn-primary:hover {
+    background: #b066ff;
+    box-shadow: 0 0 40px rgba(166, 85, 248, 0.8);
+    transform: translateY(-2px);
+}
+
+/* Secondary Outline Button */
+.btn-secondary {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes rotateGlow {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero__cta-group {
+        flex-direction: column;
+        width: 100%;
+        gap: var(--spacing-sm);
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero__logo-img {
+        width: 100px;
+    }
+}

@@ -1,0 +1,123 @@
+.product-detail-container {
+    padding: var(--spacing-xl) 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+    align-items: start;
+}
+
+.product-detail__image-wrapper {
+    background: var(--bg-secondary);
+    padding: var(--spacing-sm);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--glass-border);
+}
+
+.product-detail__image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+}
+
+.product-detail__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.product-detail__category {
+    color: var(--brand-purple);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-sm);
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.product-detail__title {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: #fff;
+    line-height: 1.2;
+}
+
+.product-detail__price {
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin-bottom: var(--spacing-lg);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.product-detail__price::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--brand-purple);
+}
+
+.product-detail__description {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.05rem;
+    padding-left: 0;
+    border-left: none;
+}
+
+.product-detail__meta {
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+}
+
+.product-detail__meta h4 {
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-detail__meta ul {
+    padding-left: var(--spacing-lg);
+}
+
+.product-detail__meta li {
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.product-detail__meta li::before {
+    content: '•';
+    color: var(--brand-purple);
+    position: absolute;
+    left: -1.2em;
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.product-detail__actions {
+    margin-top: auto;
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+    .product-detail-container {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-md);
+    }
+
+    .product-detail__title {
+        font-size: 2rem;
+    }
+}

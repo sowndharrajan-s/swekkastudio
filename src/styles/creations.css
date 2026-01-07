@@ -1,0 +1,87 @@
+.creations {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--bg-secondary);
+    position: relative;
+}
+
+.creations__header {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.creations__title {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    color: #fff;
+    margin-bottom: var(--spacing-xs);
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.creations__subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+.creations__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-md);
+}
+
+.creation-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.creation-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-color: var(--brand-purple);
+}
+
+.creation-card__image-wrapper {
+    height: 250px;
+    background: #1a1a1a;
+    position: relative;
+    overflow: hidden;
+}
+
+.creation-card__placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+    /* In real app, put img tag here */
+}
+
+.creation-card__content {
+    padding: var(--spacing-md);
+}
+
+.creation-card__title {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: var(--spacing-xs);
+}
+
+.creation-card__desc {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.5;
+}
+
+.creation-card__link {
+    color: var(--brand-purple);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}

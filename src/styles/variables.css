@@ -1,0 +1,30 @@
+:root {
+  /* Colors */
+  --bg-color: #050505;
+  --bg-secondary: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+
+  /* Brand Colors */
+  --brand-purple: #a655f8;
+  --brand-glow: rgba(166, 85, 248, 0.6);
+  --brand-dark: #1a0b2e;
+
+  /* Accents */
+  --accent-gold: #ffd700;
+  --accent-silver: #c0c0c0;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 8rem;
+
+  /* Typography */
+  --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  /* Assuming we might add this or use system */
+}
